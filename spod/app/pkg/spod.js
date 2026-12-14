@@ -71,6 +71,16 @@ export function start() {
 }
 
 /**
+ * Whether spod is starting, with its splash up: the wheel and buttons do
+ * nothing, so the page doesn't click, buzz or light them either.
+ * @returns {boolean}
+ */
+export function starting() {
+    const ret = wasm.starting();
+    return ret !== 0;
+}
+
+/**
  * A step of the wheel from the keyboard's arrow keys: 1 down, -1 up.
  * @param {number} steps
  */
@@ -399,7 +409,7 @@ function __wbg_get_imports() {
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         }, arguments); },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2822, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2943, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_359f49d3da2e8c52___convert__closures_____invoke___wasm_bindgen_359f49d3da2e8c52___JsValue__core_7d5f0a2ba6a62c33___result__Result_____wasm_bindgen_359f49d3da2e8c52___JsError___true_);
             return ret;
         },

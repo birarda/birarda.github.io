@@ -233,7 +233,7 @@ body {
 <p class="version" id="version"></p>
 </main>
 <script type="module">
-import init, { frame, button, forget_press, hold, wheel as wheelAt, turn, screen_size, version, clicks } from "./pkg/spod.js";
+import init, { frame, button, forget_press, hold, wheel as wheelAt, turn, screen_size, version, clicks, starting } from "./pkg/spod.js";
 
 // --- fit the device to the viewport ----------------------------------------
 const fit = document.getElementById("fit");
@@ -438,6 +438,8 @@ if ("serviceWorker" in navigator) {
 // Settings → Clicker turns it on and off, as on the iPod.
 let audio = null;
 function tick() {
+  // Nothing while spod starts, with its splash up: the wheel does nothing.
+  if (ready && starting()) return;
   if (navigator.vibrate) { try { navigator.vibrate(4); } catch {} }
   if (!ready || !clicks()) return;
   try {
@@ -455,7 +457,7 @@ function tick() {
 // backlight, Play/Pause held sleeps, and Previous and Next held scan.
 const labels = Object.fromEntries([...document.querySelectorAll("[data-zone]")].map((el) => [el.dataset.zone, el]));
 const hub = document.getElementById("hub");
-function flash(el) { if (!el) return; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 120); }
+function flash(el) { if (!el || (ready && starting())) return; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 120); }
 function buttonDown(name) { if (ready) button(name, true); tick(); }
 function buttonUp(name) { if (ready) button(name, false); }
 function zoneAt({ x, y, d }) {
