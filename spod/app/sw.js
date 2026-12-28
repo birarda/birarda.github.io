@@ -1,8 +1,8 @@
 // The web preview's service worker, so it works offline once installed to the
-// home screen. web/build.sh writes it to web/sw.js with 0c5604ce12af set from
+// home screen. web/build.sh writes it to web/sw.js with cdf157e9585d set from
 // the build's files, so a new build is a new cache: the page, its script and
 // its wasm always come from the same build.
-const VERSION = "0c5604ce12af";
+const VERSION = "cdf157e9585d";
 const CACHE = "spod-" + VERSION;
 const FILES = [
   "./",
